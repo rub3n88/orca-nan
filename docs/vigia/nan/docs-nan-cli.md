@@ -52,15 +52,17 @@ On macOS and Linux, one line:
 curl -fsSL https://nan.builders/install | bash
 ```
 
-The installer looks at your system and architecture, downloads the right binary from the latest published release, **verifies its checksum** and puts it in `/usr/local/bin/nan`. If that directory needs administrator rights, it will ask for your password through `sudo`.
+The installer looks at your system and architecture, downloads the right binary from the latest published release, **verifies its checksum** and puts it in `~/.local/bin/nan`. That folder belongs to your user, so it needs no administrator rights and no password. If `~/.local/bin` is not in your `PATH` yet, the installer adds it to the startup file of your shell. **Open a new terminal** afterwards so `nan` is found.
 
 To put it somewhere else, give it the directory yourself:
 
 ```bash
-INSTALL_DIR="$HOME/.local/bin" curl -fsSL https://nan.builders/install | bash
+curl -fsSL https://nan.builders/install | INSTALL_DIR="$HOME/.nan/bin" bash
 ```
 
-If the directory you choose is not in your `PATH`, the installer says so and hands you the line to add to your `~/.zshrc` or your `~/.bashrc`.
+A directory you choose yourself is never added to your shell profile: if it is not in your `PATH`, the installer says so and hands you the line to add to your `~/.zshrc` or your `~/.bashrc`.
+
+Installed `nan` before, when the default was `/usr/local/bin`? That copy is not removed and may keep running instead of the new one. The installer warns about it; remove it with `sudo rm /usr/local/bin/nan`.
 
 On Windows, from PowerShell:
 
@@ -93,7 +95,7 @@ At [cloud.nan.builders](https://cloud.nan.builders/), in your user settings, und
 
 > \[!INFO] Or let the CLI log you in
 >
-> `nan auth login --email you@yours` sends you a sign-in link, the same one the platform uses. Copy it out of the email and paste it back into the command, without opening it in the browser first: it works once, and the browser would spend it. That gets you the Profile, Usage and Costs tabs. The Setup tab, which is the one that configures your tools, needs the API key and nothing else.
+> `nan auth login` signs you in through your browser: it prints a short code and a page on nan.builders, opens the page, and finishes when you type the code there and approve. Nothing is pasted into the terminal, and two-factor authentication, if you have it on, is answered in the browser. Over SSH, or on Linux without a display, the page is not opened: open the printed address on any device (`--no-browser` or `NAN_NO_BROWSER=1` never opens it). That gets you the Profile, Usage and Costs tabs. The Setup tab, which is the one that configures your tools, needs the API key and nothing else.
 >
 > Before v0.1.2 this command pointed at a retired Discord endpoint and answered `404`. If that is what you see, you are on an older build: `curl -fsSL https://nan.builders/install | bash` again.
 
@@ -211,7 +213,7 @@ Run the installer again. It always brings the latest published release and overw
 curl -fsSL https://nan.builders/install | bash
 ```
 
-To remove it, delete the binary: `rm /usr/local/bin/nan`, or whatever path you gave it with `INSTALL_DIR`. It leaves nothing else behind on your system.
+To remove it, delete the binary: `rm ~/.local/bin/nan`, or whatever path you gave it with `INSTALL_DIR`. If you installed it with an older version of the installer it may be in `/usr/local/bin` instead: `sudo rm /usr/local/bin/nan`. It leaves nothing else behind on your system.
 
 ## If you would rather not install anything
 
