@@ -22,6 +22,7 @@
 /api/admin/members
 /api/admin/members/
 /api/admin/members/search
+/api/admin/members/state
 /api/admin/metrics/cohorts
 /api/admin/metrics/funnel
 /api/admin/metrics/mrr
@@ -34,7 +35,6 @@
 /api/admin/referrals/paid-signups
 /api/admin/referrals/retention
 /api/admin/tags
-/api/admin/waitlist/state
 /api/agents/models
 /api/apps
 /api/apps/
@@ -74,6 +74,8 @@
 /api/images
 /api/images/
 /api/images/generate
+/api/images/packs
+/api/images/packs/checkout
 /api/keys
 /api/keys/rotate
 /api/marketplace/
