@@ -5,6 +5,11 @@
 .all_time.total_tokens int
 .credits.allowance int
 .credits.frozen bool
+.credits.model_limits[].limit_credits NoneType
+.credits.model_limits[].limit_reached bool
+.credits.model_limits[].model str
+.credits.model_limits[].used_credits float
+.credits.model_limits[].used_credits int
 .credits.pack_credits int
 .credits.pack_expires_at NoneType
 .credits.period_end str

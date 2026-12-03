@@ -8,6 +8,7 @@
 /api/account/secrets
 /api/account/secrets/
 /api/account/sessions/revoke-all
+/api/account/ssh-keys
 /api/account/tokens
 /api/account/tokens/
 /api/admin/coupons
@@ -31,6 +32,7 @@
 /api/admin/metrics/stale-invitations
 /api/admin/metrics/timeseries
 /api/admin/mfa/coverage
+/api/admin/notify
 /api/admin/referrals/leaderboard
 /api/admin/referrals/paid-signups
 /api/admin/referrals/retention
@@ -69,6 +71,7 @@
 /api/ephemeral/prepaid/purchases/
 /api/ephemeral/settings
 /api/ephemeral/usage
+/api/feedback
 /api/github/installations
 /api/github/installations/
 /api/images
@@ -80,9 +83,11 @@
 /api/keys/rotate
 /api/marketplace/
 /api/marketplace/catalog
+/api/me/timezone
 /api/metrics/usage
 /api/metrics/usage/series
 /api/namespace/quota
+/api/notifications
 /api/onboarding/checkout
 /api/onboarding/complete
 /api/onboarding/status
@@ -103,6 +108,7 @@
 /api/upgrade/preview
 /api/upgrade/request
 /api/usage/credits
+/api/usage/credits/limits/
 /api/usage/models/period
 /api/usage/quota
 /api/usage/token-packs
