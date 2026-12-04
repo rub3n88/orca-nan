@@ -10,7 +10,7 @@ The NaN API is OpenAI-compatible. You only need two things, a **base URL** and a
 
 ### Get your API key
 
-You need a plan with credits: **nan\_member** (70€/mo, 7,000 credits per billing period) or Premium (200€/mo, 20,000). The 14,99€ NaN Community plan includes no credits: to call the models from it, or without a membership, buy a [credit pack](https://cloud.nan.builders/dashboard?buy=credits) first, and you can create a key once you have credits. Go to [cloud.nan.builders](https://cloud.nan.builders/), open your user settings and go to the **API Keys** section to generate yours.
+You need a plan with credits: **nan\_member** (70€/mo, 14,000 credits per billing period) or Premium (200€/mo, 40,000). The 14,99€ NaN Community plan includes no credits: to call the models from it, or without a membership, buy a [credit pack](https://cloud.nan.builders/dashboard?buy=credits) first, and you can create a key once you have credits. Go to [cloud.nan.builders](https://cloud.nan.builders/), open your user settings and go to the **API Keys** section to generate yours.
 
 The key is personal, non-transferable, and shown only once: copy it as soon as you generate it. If you lose it, nothing breaks, generate another one and delete the old one from the same panel.
 

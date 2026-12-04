@@ -59,7 +59,7 @@ Weighing models by cost? The [community model guide](/model-guide) compares the 
 The full spec sheets, with parameters, licenses and reasoning modes, are in [Models](/docs/models).
 
 > **One pool of credits for every model**
-> Inference and Premium include credits every billing period: 7,000 on Inference, 20,000 on Premium. Every model marked **credits** draws from that same pool, by its price per token (input, cached input and output), so there is no separate allowance per model. The ones marked **larger model** (`glm5.3`, `kimi-k3.1-pro`, `qwen3.8-max`, `qwen4-max`, `deepseek-v4-pro`, `hy4`) are called the same way and use credits faster. The price of each model per 1M tokens is on its card at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens).
+> Inference and Premium include credits every billing period: 14,000 on Inference, 40,000 on Premium. Every model marked **credits** draws from that same pool, by its price per token (input, cached input and output), so there is no separate allowance per model. The ones marked **larger model** (`glm5.3`, `kimi-k3.1-pro`, `qwen3.8-max`, `qwen4-max`, `deepseek-v4-pro`, `hy4`) are called the same way and use credits faster. The price of each model per 1M tokens is on its card at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens).
 >
 > When the pool is spent, requests draw from your [credit packs](https://cloud.nan.builders/dashboard?buy=credits). Without credits left, the answer is a **`402`** `insufficient_balance`, which a credit pack or your next billing period fixes and retrying does not. The Community plan and accounts without a membership include no credits: they can buy credit packs and use these models with them.
 

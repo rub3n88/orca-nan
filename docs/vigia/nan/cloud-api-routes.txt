@@ -11,6 +11,7 @@
 /api/account/ssh-keys
 /api/account/tokens
 /api/account/tokens/
+/api/admin/cancellations
 /api/admin/coupons
 /api/admin/coupons/
 /api/admin/discount-programs
@@ -59,6 +60,7 @@
 /api/billing/migrate-currency
 /api/billing/payment-method
 /api/billing/portal
+/api/billing/subscriptions
 /api/billing/switch-to-gentle
 /api/billing/undo-gentle-downgrade
 /api/billing/upgrade-gentle
@@ -88,6 +90,7 @@
 /api/metrics/usage/series
 /api/namespace/quota
 /api/notifications
+/api/onboarding-form
 /api/onboarding/checkout
 /api/onboarding/complete
 /api/onboarding/status
