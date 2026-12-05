@@ -244,6 +244,28 @@ Hy4: Tencent's Hunyuan 4 model, for agents and long documents, and the lowest-pr
 - Streaming generation (SSE)
 - Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
 
+### qwen4-35b-a3b - 35B-A3B
+
+Qwen4 35B A3B: the Qwen 4 small MoE, 35B parameters with 3B active per token. Vision (image input), tool calling and reasoning. 262K token context. Included in your membership like gemma4: with a subscription it does not draw from your pool, only the per-minute limits apply. On an account with credit packs only (no subscription) it draws credits at its price: 3.45 credits per 1M input tokens, 0.17 per 1M cached input, 20.7 per 1M output.
+
+**text generation, chat & vision · reasoning**
+
+- Type: MoE (35B total · 3B active)
+- Context: 262K tokens
+- Max answer: 65,536 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: no counter · credits on packs only
+
+**capabilities**
+
+- Tool calling (function calling)
+- Reasons by default (`reasoning_effort`: `none` turns it off) · [details](#controlling-reasoning)
+- Structured output: `json_schema`, and `json_object` when the prompt mentions JSON (always include the word: without it, this model does not serve the request and another one answers it)
+- Vision (image input)
+- 262K token context
+- Streaming generation (SSE)
+
 ### gemma4 - 26B-A4B
 
 26B parameter MoE model (4B active), multimodal with vision. Tool calling and reasoning.
@@ -407,7 +429,7 @@ Qwen image model for text-to-image with strong prompt adherence and clean text r
 
 Every chat model above reasons before it answers. The models added in
 November (`kimi-k3.1-pro`, `qwen3.8-max`, `deepseek-v4-pro`, `hy4`, `qwen4-max`,
-`hy4-flash`) are not in the table below yet: they take `reasoning_effort` like any other model, but how
+`hy4-flash`) and the one added in December (`qwen4-35b-a3b`) are not in the table below yet: they take `reasoning_effort` like any other model, but how
 each level behaves on them is not part of this contract. The reasoning arrives
 separately from the answer: in `message.reasoning_content` on Chat Completions,
 as a `reasoning` output item on Responses. One parameter controls it, the same
@@ -435,6 +457,11 @@ To turn reasoning off, send `reasoning_effort: "none"`.
 **`hy4-flash`** reasons by default, and `max_tokens` bounds reasoning plus answer, up to 64,000:
 a small value (a few hundred tokens) can come back with an empty answer, all reasoning.
 To turn reasoning off, send `reasoning_effort: "none"`; the model ignores `enable_thinking` on its own.
+
+**`qwen4-35b-a3b`** reasons by default, and the reasoning arrives in `reasoning_content` like on the
+other models. To turn reasoning off, send `reasoning_effort: "none"` (or `enable_thinking: false`).
+The answer is capped at 65,536 tokens, reasoning included. Without streaming, a generation over about 35K tokens
+runs past the 120-second limit, so for long outputs [stream them](#long-outputs-stream-them).
 
 **To turn reasoning off, send `none`.** That is the whole switch. It works on
 every model except GLM, which cannot stop reasoning (see the table).
@@ -465,7 +492,7 @@ on the model it is rejected with a `400` or ignored.
 
 Your output budget (`max_tokens` or `max_completion_tokens` on Chat Completions,
 `max_output_tokens` on Responses) is used exactly as you send it on every model,
-except above the model's maximum on two models, where it is lowered to that maximum: 131072 on `glm5.3-flash`, 393216 on `deepseek-v4-flash`.
+except above the model's maximum on three models, where it is lowered to that maximum: 131072 on `glm5.3-flash`, 393216 on `deepseek-v4-flash`, 65536 on `qwen4-35b-a3b`.
 Reasoning tokens are spent from that same budget. One exception: on `qwen3.8-flash`, `max_tokens` only bounds the visible answer,
 and the reasoning comes on top of it. To cap the total (reasoning plus answer, and so the cost) use `max_completion_tokens`;
 a small value can be spent entirely on reasoning, leaving an empty answer.
@@ -654,6 +681,7 @@ The limit exists to bound a known failure mode of thinking models: they occasion
 - qwen3.8-flash: 7 (base plan) · 10 (premium plan)
 - mimo-v2.6-flash: 5
 - qwen3.6: 5
+- qwen4-35b-a3b: 5
 - gemma4: 5
 
 Audio, embedding and rerank endpoints have no concurrency limit.
@@ -678,6 +706,7 @@ Audio, embedding and rerank endpoints have no concurrency limit.
 - hy4-flash: 6M tpm
 - mimo-v2.6-flash: 4.2M tpm
 - qwen3.6: 3.14M tpm
+- qwen4-35b-a3b: 3.14M tpm
 - gemma4: 1.04M tpm
 
 **requests / min per model**

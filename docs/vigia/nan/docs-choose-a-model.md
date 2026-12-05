@@ -15,20 +15,21 @@ That value is the **model id**, and it has to be spelled exactly. One dot too ma
 
 If you do not know which one to pick, look for what you want to do in the first column.
 
-| I want to                                   | Ask for                             | Why                                                                                                                                                   |
-| ------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chat or reason about something, plainly     | `deepseek-v4-flash`                 | It is the best general-purpose model on the cluster, and it reads images                                                                              |
-| Drive a coding agent through long sessions  | `glm5.3`                            | It is built for that. One of the larger models: it uses credits faster                                                                                |
-| The same, spending fewer credits            | `glm5.3-flash`                      | Same 1M context, at a fraction of the credits per token                                                                                               |
-| Get an answer fast                          | `qwen3.8-flash`                     | Less depth, much less waiting                                                                                                                         |
-| Hand the model an audio file directly       | `mimo-v2.6-flash`                   | It hears audio natively                                                                                                                               |
-| Describe or analyze an image                | `deepseek-v4-flash`                 | Most chat models take images (not `glm5.3` or `deepseek-v4-pro`); this is the best. No chat model takes video: extract frames and send them as images |
-| Try things without spending credits         | `gemma4`                            | It does not draw credits                                                                                                                              |
-| Build a search engine or a RAG              | `qwen3-embedding` and then `rerank` | First you retrieve by similarity, then you reorder by relevance                                                                                       |
-| Turn text into audio                        | `kokoro`                            | 67 voices, two of them Spanish                                                                                                                        |
-| Transcribe audio                            | `whisper`                           | More than 99 languages, with automatic detection                                                                                                      |
-| Generate or edit an image                   | `flux-2-klein`                      | Text to image and image to image                                                                                                                      |
-| Generate an image with clean text rendering | `qwen-image-2.1`                    | Text to image                                                                                                                                         |
+| I want to                                                   | Ask for                             | Why                                                                                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat or reason about something, plainly                     | `deepseek-v4-flash`                 | It is the best general-purpose model on the cluster, and it reads images                                                                              |
+| Drive a coding agent through long sessions                  | `glm5.3`                            | It is built for that. One of the larger models: it uses credits faster                                                                                |
+| The same, spending fewer credits                            | `glm5.3-flash`                      | Same 1M context, at a fraction of the credits per token                                                                                               |
+| Get an answer fast                                          | `qwen3.8-flash`                     | Less depth, much less waiting                                                                                                                         |
+| Hand the model an audio file directly                       | `mimo-v2.6-flash`                   | It hears audio natively                                                                                                                               |
+| Describe or analyze an image                                | `deepseek-v4-flash`                 | Most chat models take images (not `glm5.3` or `deepseek-v4-pro`); this is the best. No chat model takes video: extract frames and send them as images |
+| Run an agent with tools and images without spending credits | `qwen4-35b-a3b`                     | The newest Qwen in the set that draws no credits                                                                                                      |
+| Try things without spending credits                         | `gemma4`                            | It does not draw credits                                                                                                                              |
+| Build a search engine or a RAG                              | `qwen3-embedding` and then `rerank` | First you retrieve by similarity, then you reorder by relevance                                                                                       |
+| Turn text into audio                                        | `kokoro`                            | 67 voices, two of them Spanish                                                                                                                        |
+| Transcribe audio                                            | `whisper`                           | More than 99 languages, with automatic detection                                                                                                      |
+| Generate or edit an image                                   | `flux-2-klein`                      | Text to image and image to image                                                                                                                      |
+| Generate an image with clean text rendering                 | `qwen-image-2.1`                    | Text to image                                                                                                                                         |
 
 Weighing models by cost? The [community model guide](/model-guide) compares the credit rates of the chat models, task by task, with a simulator for your own token mix.
 
@@ -47,6 +48,7 @@ Weighing models by cost? The [community model guide](/model-guide) compares the 
 | `qwen4-max`         | The Qwen 4 flagship, hard reasoning, agents and coding            | 1M      | text · image         | credits · larger model           |
 | `deepseek-v4-pro`   | Large reasoning and coding model                                  | 1M      | text                 | credits · larger model           |
 | `hy4`               | Agents and long documents, the lowest-priced of the larger models | 1M      | text · image         | credits · larger model           |
+| `qwen4-35b-a3b`     | The Qwen 4 small MoE: agents, tools and vision, no credits        | 262K    | text · image         | no counter                       |
 | `gemma4`            | Short tasks and testing                                           | 262K    | text · image         | no counter                       |
 | `qwen3.6`           | Previous generation                                               | 262K    | text · image         | no counter                       |
 | `qwen3-embedding`   | 4096-dimension vectors                                            | -       | text                 | no counter                       |
@@ -77,7 +79,7 @@ The billing column says how each model is paid for:
 
 - **`credits`** draws from your plan's credits, then from your credit packs. The pool goes back to full when your billing period starts in Stripe, which is almost never the 1st. A cheaper model per token simply makes the same credits last longer.
 - **`credits · larger model`** works the same way, but the model costs more per token, so the same work uses credits faster.
-- **`no counter`** means the model does not draw credits, not that it is infinite: the requests-per-minute limits apply to all of them just the same.
+- **`no counter`** means the model does not draw credits, not that it is infinite: the requests-per-minute limits apply to all of them just the same. One exception: on an account with credit packs only (no subscription), `qwen4-35b-a3b` draws credits at its price: 3.45 credits per 1M input tokens, 0.17 per 1M cached input, 20.7 per 1M output.
 - **`requests/month`** is the image budget: its own counter, which goes back to zero with the calendar month and does not touch your credits.
 
 Credit packs come in 1,000, 5,000 and 25,000 credits, or any amount from 5€ to 1,000€; Inference and Premium members pay 5% less, and you can turn on automatic recharge. Without credits the API answers `402`, and the `glm5.3` window answers `429`: retrying right away does not fix either. The current limit figures are at the end of [Models](/docs/models).

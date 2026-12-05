@@ -15,6 +15,7 @@ qwen3-embedding
 qwen3.6
 qwen3.8-flash
 qwen3.8-max
+qwen4-35b-a3b
 qwen4-max
 rerank
 whisper
