@@ -3,7 +3,7 @@
 ![NaN Usage · plugin de Orca](assets/banner.png)
 
 Tu suscripción de [NaN](https://nan.builders) —cuotas, consumo, modelos, salud— sin salir de
-[Orca](https://www.onorca.dev), el IDE de agentes. Dos piezas que se complementan:
+[Orca](https://orca.dev), el IDE de agentes. Dos piezas que se complementan:
 
 - **`nan-usage`**, un script de terminal (Python 3, sin dependencias).
 - **NaN Usage**, un plugin de Orca: comandos en la paleta, aviso cuando un modelo pasa del 80 %

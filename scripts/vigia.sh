@@ -39,8 +39,10 @@ curl -sfL --max-time 20 "$ORCA_RAW/src/shared/agent-usage/rate-limits/rate-limit
 git ls-remote https://github.com/stablyai/orca.git refs/heads/main 2>/dev/null | cut -c1-12 > "$TMP/orca-commit.txt"
 gh api repos/stablyai/orca/contents/examples/plugins --jq '.[].name' 2>/dev/null > "$TMP/orca-examples.txt" || true
 say "Orca: doc pública de plugins y versión instalada"
-curl -sL --max-time 20 https://www.onorca.dev/docs/settings | html2txt | sed -n '/^Plugins\( (Experimental)\)\{0,1\}$/,/^Experimental$/{p;/^Experimental$/q;}' > "$TMP/orca-docs-settings-plugins.txt" || true
-curl -sL --max-time 20 https://www.onorca.dev/docs/agents/usage-tracking | html2txt | sed -n '/^Usage & rate-limit tracking$/,/← Previous/p' > "$TMP/orca-docs-usage-tracking.txt" || true
+curl -sL --max-time 20 https://orca.dev/docs/settings | html2txt | sed -n '/^Plugins\( (Experimental)\)\{0,1\}$/,/^Experimental$/{p;/^Experimental$/q;}' > "$TMP/orca-docs-settings-plugins.txt" || true
+# La doc se mudó a orca.dev (2026-12-06): el título lleva delante la ruta de migas («DocsWorking with Agents…»),
+# hay una línea «Edit this page on GitHub…» y «Previous» va sin flecha; se normaliza para comparar con el snapshot.
+curl -sL --max-time 20 https://orca.dev/docs/agents/usage-tracking | html2txt | sed -n '/Usage & rate-limit tracking$/,/^\(← \)\{0,1\}Previous$/p' | sed -e '1s/^.*Usage & rate-limit tracking$/Usage \& rate-limit tracking/' -e '/^Edit this page on GitHub/d' -e 's/^Previous$/← Previous/' > "$TMP/orca-docs-usage-tracking.txt" || true
 defaults read /Applications/Orca.app/Contents/Info.plist CFBundleShortVersionString 2>/dev/null > "$TMP/orca-installed-version.txt" || echo "?" > "$TMP/orca-installed-version.txt"
 
 # ---------------------------------------------------------------- NaN
