@@ -244,6 +244,173 @@ Hy4: Tencent's Hunyuan 4 model, for agents and long documents, and the lowest-pr
 - Streaming generation (SSE)
 - Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
 
+### glm5.4 - external · larger model
+
+GLM 5.4 (full): the newest open-weights GLM, the successor of glm5.3, for coding agents and long-horizon tasks. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,048,576 tokens), answers up to 131,072 tokens. It always reasons: reasoning cannot be turned off. Paid from your credits, and one of the larger models: 70 credits per 1M input tokens, 13 per 1M cached input, 220 per 1M output.
+
+**text generation, chat & vision · reasoning**
+
+- Context: 1M tokens
+- Max answer: 131,072 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: credits · larger model
+- Data retention: external provider · ZDR
+
+**capabilities**
+
+- Tool calling (function calling)
+- Always reasons (`reasoning_effort`: `low`, `high`, `max`; `none` and `minimal` are applied as `low`, `medium` as `high`, `xhigh` as `max`) · [details](#controlling-reasoning)
+- Structured output (`json_object` and `json_schema`)
+- Vision (image input)
+- 1M token context
+- Streaming generation (SSE)
+- Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
+
+### gpt-6.1-terra - external · larger model
+
+GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 50 credits per 1M input tokens, 2.5 per 1M cached input, 250 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 100 / 5 / 500.
+
+**text generation, chat & vision · reasoning**
+
+- Context: 1M tokens
+- Max answer: 128,000 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: credits · larger model
+- Data retention: external provider · no ZDR
+
+**capabilities**
+
+- Function and custom tools. On `/v1/chat/completions` only with `reasoning_effort`: `none`; with reasoning on, call tools on `/v1/responses`. Provider-hosted tools answer 400 · [details](#closed-models-gpt-and-claude)
+- Reasoning control (`reasoning_effort`: `none` turns it off · `low` to `xhigh`; `minimal` is applied as `low`, `max` as `xhigh`) · [details](#controlling-reasoning)
+- Structured output: `json_schema`, and `json_object` when the prompt mentions JSON (without the word, a 400)
+- Vision (image input)
+- 1M token context
+- Streaming generation (SSE)
+- Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
+
+### gpt-6.1-sol - external · larger model
+
+GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cached input, 500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 200 / 10 / 750.
+
+**text generation, chat & vision · reasoning**
+
+- Context: 1M tokens
+- Max answer: 128,000 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: credits · larger model
+- Data retention: external provider · no ZDR
+
+**capabilities**
+
+- Function and custom tools, on `/v1/responses` only: on `/v1/chat/completions` a request with function tools answers 400. Provider-hosted tools answer 400 · [details](#closed-models-gpt-and-claude)
+- Always reasons (`reasoning_effort`: `low` to `xhigh`; `none` and `minimal` are applied as `low`, `max` as `xhigh`) · [details](#controlling-reasoning)
+- Structured output: `json_schema`, and `json_object` when the prompt mentions JSON (without the word, a 400)
+- Vision (image input)
+- 1M token context
+- Streaming generation (SSE)
+- Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
+
+### gpt-6-astra - external · larger model
+
+GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It draws the most credits per token of any model on NaN. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits: 500 credits per 1M input tokens, 50 per 1M cached input, 2,500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 1,000 / 100 / 3,750.
+
+**text generation, chat & vision · reasoning**
+
+- Context: 1M tokens
+- Max answer: 128,000 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: credits · larger model
+- Data retention: external provider · no ZDR
+
+**capabilities**
+
+- Function and custom tools, on `/v1/responses` only: on `/v1/chat/completions` a request with function tools answers 400. Provider-hosted tools answer 400 · [details](#closed-models-gpt-and-claude)
+- Always reasons (`reasoning_effort`: `low` to `xhigh`; `none` and `minimal` are applied as `low`, `max` as `xhigh`) · [details](#controlling-reasoning)
+- Structured output: `json_schema`, and `json_object` when the prompt mentions JSON (without the word, a 400)
+- Vision (image input)
+- 1M token context
+- Streaming generation (SSE)
+- Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
+
+### claude-haiku-5-5 - external
+
+Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, at flash-model credits: 5 credits per 1M input tokens, 0.5 per 1M cache reads, 25 per 1M output, 6.25 per 1M written to the 5-minute cache (10 for the 1-hour cache). A prompt over 100,000 tokens (cached and cache-write tokens included) bills the whole request at 5x those rates: 25 / 2.5 / 125, cache writes 31.25 (50 for 1 hour).
+
+**text generation, chat & vision · reasoning**
+
+- Context: 1M tokens
+- Max answer: 128,000 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: credits
+- Data retention: external provider · no ZDR
+
+**capabilities**
+
+- On `/v1/chat/completions` only: `/v1/responses` refuses these models · [details](#closed-models-gpt-and-claude)
+- Prompt caching with `cache_control` content blocks (5-minute default, or `ttl` `1h`)
+- Tool calling with your own (client-side) tools. Server tools (`web_fetch`, `code_execution`, MCP and the like) answer 400
+- Reasoning control (`reasoning_effort`: `none` turns it off · `low`, `medium`, `high`, `max`; `minimal` is applied as `low`, `xhigh` as `max`) · [details](#controlling-reasoning)
+- Structured output: `json_schema`. `json_object` is not enforced: the answer can come back as prose
+- Vision (image input)
+- 1M token context
+- Streaming generation (SSE)
+- Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
+
+### claude-sonnet-5-5 - external · larger model
+
+Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cache reads, 500 per 1M output, 125 per 1M written to the 5-minute cache (200 for the 1-hour cache). No long-prompt rate.
+
+**text generation, chat & vision · reasoning**
+
+- Context: 1M tokens
+- Max answer: 128,000 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: credits · larger model
+- Data retention: external provider · no ZDR
+
+**capabilities**
+
+- On `/v1/chat/completions` only: `/v1/responses` refuses these models · [details](#closed-models-gpt-and-claude)
+- Prompt caching with `cache_control` content blocks (5-minute default, or `ttl` `1h`)
+- Tool calling with your own (client-side) tools. Server tools (`web_fetch`, `code_execution`, MCP and the like) answer 400
+- Reasoning control (`reasoning_effort`: `none` turns it off · `low`, `medium`, `high`, `max`; `minimal` is applied as `low`, `xhigh` as `max`) · [details](#controlling-reasoning)
+- Structured output: `json_schema`. `json_object` is not enforced: the answer can come back as prose
+- Vision (image input)
+- 1M token context
+- Streaming generation (SSE)
+- Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
+
+### claude-opus-5-5 - external · larger model
+
+Claude Opus 5.5: Anthropic's most capable Claude model. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 200 credits per 1M input tokens, 10 per 1M cache reads, 1,000 per 1M output, 250 per 1M written to the 5-minute cache (400 for the 1-hour cache). No long-prompt rate.
+
+**text generation, chat & vision · reasoning**
+
+- Context: 1M tokens
+- Max answer: 128,000 tokens
+- Input modalities: text · image
+- Output modalities: text
+- Billing: credits · larger model
+- Data retention: external provider · no ZDR
+
+**capabilities**
+
+- On `/v1/chat/completions` only: `/v1/responses` refuses these models · [details](#closed-models-gpt-and-claude)
+- Prompt caching with `cache_control` content blocks (5-minute default, or `ttl` `1h`)
+- Tool calling with your own (client-side) tools. Server tools (`web_fetch`, `code_execution`, MCP and the like) answer 400
+- Reasoning control (`reasoning_effort`: `none` turns it off · `low`, `medium`, `high`, `max`; `minimal` is applied as `low`, `xhigh` as `max`) · [details](#controlling-reasoning)
+- Structured output: `json_schema`. `json_object` is not enforced: the answer can come back as prose
+- Vision (image input)
+- 1M token context
+- Streaming generation (SSE)
+- Price per 1M tokens at [cloud.nan.builders/tokens](https://cloud.nan.builders/tokens)
+
 ### qwen4-35b-a3b - 35B-A3B
 
 Qwen4 35B A3B: the Qwen 4 small MoE, 35B parameters with 3B active per token. Vision (image input), tool calling and reasoning. 262K token context. Included in your membership like gemma4: with a subscription it does not draw from your pool, only the per-minute limits apply. On an account with credit packs only (no subscription) it draws credits at its price: 3.45 credits per 1M input tokens, 0.17 per 1M cached input, 20.7 per 1M output.
@@ -425,6 +592,63 @@ Qwen image model for text-to-image with strong prompt adherence and clean text r
 - Output as temporary URL (R2, \~60 min) or base64
 - Reproducibility via `seed` (0–2147483647)
 
+## Closed models: GPT and Claude.
+
+`gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra`, `claude-haiku-5-5`,
+`claude-sonnet-5-5` and `claude-opus-5-5` are closed models. They are called
+like every other model, with the same key and the same base URL, and are paid
+from your credits. Four things set them apart.
+
+**No zero data retention.** Every other model on NaN runs under our zero-logs
+rule, with zero data retention, `glm5.4` included. These six are served by an external provider without that
+guarantee: our zero-logs rule does not cover them, and there is no
+zero-data-retention guarantee. Do not send them code, data or secrets you would
+not share with a third party. If that matters for a task, use a model that
+runs under zero logs, such as `glm5.4` or `deepseek-v4-flash`.
+
+**Endpoints and tools.** Only tools you define and run yourself are accepted:
+function tools and custom tools, on the GPT models and on the Claude models. Tools hosted by the provider (code interpreter,
+file search, MCP, computer use, image generation and the like on GPT;
+`web_fetch`, `code_execution`, MCP and the like on Claude) are
+refused with a `400`.
+
+| Model                                                        | `/v1/chat/completions`                                                                                                                                                                    | `/v1/responses`                    |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `gpt-6.1-terra`                                              | Yes. Without `reasoning_effort` it reasons by default, so send `"none"` to use tools on `/v1/chat/completions`; otherwise use `/v1/responses` (tools with reasoning on answer `400` here) | Yes, tools with reasoning included |
+| `gpt-6.1-sol` · `gpt-6-astra`                                | Yes, without function tools (with them, a `400`)                                                                                                                                          | Yes, use it for tools              |
+| `claude-haiku-5-5` · `claude-sonnet-5-5` · `claude-opus-5-5` | Yes, tools included                                                                                                                                                                       | No, refused                        |
+
+**Long prompts cost more on four of them.** On the GPT models, a prompt over
+272,000 tokens bills the whole request, output included, at the long-prompt
+rate: 2x the base rates on `gpt-6.1-terra`; 2x input and cached input and 1.5x
+output on `gpt-6.1-sol` and `gpt-6-astra`. On `claude-haiku-5-5` a prompt over
+100,000 tokens (cached and cache-write tokens count) bills the whole request at
+5x. `claude-sonnet-5-5` and `claude-opus-5-5` have no long-prompt rate. Every
+rate, in credits per 1M tokens, is on each model card above.
+
+**Prompt caching on Claude is explicit.** Mark the reusable part of the prompt
+with a `cache_control` content block on `/v1/chat/completions`. Writing to the
+cache is billed at its own rate (5-minute cache by default; `"ttl": "1h"`
+costs 2x the base input rate), and the next request that reuses it reads the
+cache at the cache-read rate. The GPT models cache repeated prefixes on their
+own.
+
+```bash
+curl https://api.nan.builders/v1/chat/completions \
+  -H "Authorization: Bearer $NAN_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "claude-haiku-5-5",
+    "messages": [
+      {"role": "system", "content": [
+        {"type": "text", "text": "<long, reusable instructions or documents>",
+         "cache_control": {"type": "ephemeral"}}
+      ]},
+      {"role": "user", "content": "Summarize section 3."}
+    ]
+  }'
+```
+
 ## Controlling reasoning.
 
 Every chat model above reasons before it answers. The models added in
@@ -464,7 +688,7 @@ The answer is capped at 65,536 tokens, reasoning included. Without streaming, a 
 runs past the 120-second limit, so for long outputs [stream them](#long-outputs-stream-them).
 
 **To turn reasoning off, send `none`.** That is the whole switch. It works on
-every model except GLM, which cannot stop reasoning (see the table).
+every model except the GLM models, `gpt-6.1-sol` and `gpt-6-astra`, which cannot stop reasoning (see the table).
 
 Code written for another provider keeps working: we also accept
 `thinking: {"type": "disabled"}`, `reasoning: {"enabled": false}`,
@@ -477,13 +701,17 @@ no level at all gets `low`. On `hy4-flash` they are mapped too, with no default
 level: it reasons unless you turn it off. On `qwen4-max` they work as well, and
 `reasoning_effort: "none"` turns reasoning off.
 
-| Model                     | Off switch (`none`)                                                                                      | The other values                                                                                                                                                                                                                                   |
-| ------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `deepseek-v4-flash`       | Off. No reasoning tokens.                                                                                | `minimal` to `max` steer how much it reasons. They are hints the model follows, not hard caps.                                                                                                                                                     |
-| `qwen3.8-flash`           | Off. No reasoning tokens.                                                                                | Reasoning is on by default; `minimal` to `max` steer its depth (hints, not caps).                                                                                                                                                                  |
-| `mimo-v2.6-flash`         | Off. No reasoning tokens.                                                                                | `low`, `medium`, `high`, `max`. `minimal` is applied as `low` and `xhigh` as `max`.                                                                                                                                                                |
-| `qwen3.6` · `gemma4`      | Off. `minimal` turns it off too.                                                                         | On Chat Completions they cap the reasoning phase: `low` 2,048, `medium` 8,192, `high` 16,384, `xhigh` and `max` 32,768 tokens. On Responses only on and off apply: any value but `none` or `minimal` reasons with the default 16,384-token budget. |
-| `glm5.3` · `glm5.3-flash` | Not possible: GLM always reasons. `none` is applied as `minimal`, its shortest reasoning (a few tokens). | `minimal` to `max`; higher values reason longer before answering.                                                                                                                                                                                  |
+| Model                                                        | Off switch (`none`)                                                                                      | The other values                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deepseek-v4-flash`                                          | Off. No reasoning tokens.                                                                                | `minimal` to `max` steer how much it reasons. They are hints the model follows, not hard caps.                                                                                                                                                     |
+| `qwen3.8-flash`                                              | Off. No reasoning tokens.                                                                                | Reasoning is on by default; `minimal` to `max` steer its depth (hints, not caps).                                                                                                                                                                  |
+| `mimo-v2.6-flash`                                            | Off. No reasoning tokens.                                                                                | `low`, `medium`, `high`, `max`. `minimal` is applied as `low` and `xhigh` as `max`.                                                                                                                                                                |
+| `qwen3.6` · `gemma4`                                         | Off. `minimal` turns it off too.                                                                         | On Chat Completions they cap the reasoning phase: `low` 2,048, `medium` 8,192, `high` 16,384, `xhigh` and `max` 32,768 tokens. On Responses only on and off apply: any value but `none` or `minimal` reasons with the default 16,384-token budget. |
+| `glm5.3` · `glm5.3-flash`                                    | Not possible: GLM always reasons. `none` is applied as `minimal`, its shortest reasoning (a few tokens). | `minimal` to `max`; higher values reason longer before answering.                                                                                                                                                                                  |
+| `glm5.4`                                                     | Not possible: it always reasons. `none` and `minimal` are applied as `low`, its shortest reasoning.      | `low`, `high`, `max`. `medium` is applied as `high` and `xhigh` as `max`.                                                                                                                                                                          |
+| `gpt-6.1-terra`                                              | Off. No reasoning tokens.                                                                                | `low`, `medium`, `high`, `xhigh`. `minimal` is applied as `low` and `max` as `xhigh`.                                                                                                                                                              |
+| `gpt-6.1-sol` · `gpt-6-astra`                                | Not possible: they always reason. `none` and `minimal` are applied as `low`.                             | `low`, `medium`, `high`, `xhigh`. `max` is applied as `xhigh`.                                                                                                                                                                                     |
+| `claude-haiku-5-5` · `claude-sonnet-5-5` · `claude-opus-5-5` | Off. No reasoning tokens.                                                                                | `low`, `medium`, `high`, `max`. `minimal` is applied as `low` and `xhigh` as `max`. With no value they reason adaptively, as much as the task needs.                                                                                               |
 
 With no parameter every model reasons (`qwen3.6` and `gemma4` with a
 16,384-token budget). Reasoning costs latency. Use only the values listed here.
@@ -492,7 +720,7 @@ on the model it is rejected with a `400` or ignored.
 
 Your output budget (`max_tokens` or `max_completion_tokens` on Chat Completions,
 `max_output_tokens` on Responses) is used exactly as you send it on every model,
-except above the model's maximum on three models, where it is lowered to that maximum: 131072 on `glm5.3-flash`, 393216 on `deepseek-v4-flash`, 65536 on `qwen4-35b-a3b`.
+except above the model's maximum on these models, where it is lowered to that maximum: 131072 on `glm5.3-flash` and `glm5.4`, 393216 on `deepseek-v4-flash`, 65536 on `qwen4-35b-a3b`, 128000 on the GPT and Claude models.
 Reasoning tokens are spent from that same budget. One exception: on `qwen3.8-flash`, `max_tokens` only bounds the visible answer,
 and the reasoning comes on top of it. To cap the total (reasoning plus answer, and so the cost) use `max_completion_tokens`;
 a small value can be spent entirely on reasoning, leaving an empty answer.
@@ -643,7 +871,7 @@ chat = client.chat.completions.create(
 
 A request without `stream: true` returns nothing until the whole answer is ready, and it has to be ready within **120 seconds**. Past that, the connection is closed with a `524` (or an error a few seconds earlier), whatever the model. At `deepseek-v4-flash` speeds that is roughly 10,000 to 15,000 output tokens; slower models, and reasoning models that think before they answer, fit less.
 
-If you ask for long outputs (a large `max_tokens`, long code files, agents that write whole documents), use `stream: true`. A stream has no total time limit while it keeps producing: tokens reach you as they are generated, however long the answer runs. The one exception is a turn that produces only reasoning for a long time, see the [reasoning-only stream limit](#reasoning-only-stream-limit) below. Every chat model supports streaming on both endpoints (`/v1/chat/completions` and `/v1/responses`).
+If you ask for long outputs (a large `max_tokens`, long code files, agents that write whole documents), use `stream: true`. A stream has no total time limit while it keeps producing: tokens reach you as they are generated, however long the answer runs. The one exception is a turn that produces only reasoning for a long time, see the [reasoning-only stream limit](#reasoning-only-stream-limit) below. Every chat model supports streaming on both endpoints (`/v1/chat/completions` and `/v1/responses`), except the Claude models, which are served on `/v1/chat/completions` only.
 
 A stream carries no token counts unless you ask for them: add `stream_options: {"include_usage": true}` to a `/v1/chat/completions` request and the last chunk before `[DONE]` carries `usage` for the whole turn (prompt, completion and reasoning tokens). Without it the frames carry the answer only, and a client that needs to budget its credits has to count tokens itself. `/v1/responses` reports usage in its terminal event, no flag needed.
 
@@ -704,6 +932,13 @@ Audio, embedding and rerank endpoints have no concurrency limit.
 - hy4: 6M tpm
 - qwen4-max: 6M tpm
 - hy4-flash: 6M tpm
+- glm5.4: 6.29M tpm
+- gpt-6.1-terra: 6.3M tpm
+- gpt-6.1-sol: 6.3M tpm
+- gpt-6-astra: 6.3M tpm
+- claude-haiku-5-5: 6M tpm
+- claude-sonnet-5-5: 6M tpm
+- claude-opus-5-5: 6M tpm
 - mimo-v2.6-flash: 4.2M tpm
 - qwen3.6: 3.14M tpm
 - qwen4-35b-a3b: 3.14M tpm

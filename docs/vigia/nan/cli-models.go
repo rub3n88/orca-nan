@@ -1,27 +1,19 @@
-// Package models is what the CLI knows about the cluster's models, and how a
-// platform model list becomes what the tool writers take (catalogue.go).
+// Package models is the member's model list as the tool writers take it
+// (catalogue.go), and the few names this CLI decides for itself.
 //
-// The table below is NOT the list of what to configure: Setup configures what
-// the platform says the member can call, and uses this table only for the
-// display name and, where the platform reports no figures, the numbers. It
-// was a hand-written list three times before, which is how it drifted.
-//
-// It existed three times before, written by hand inside each tool writer in
-// internal/tui, and all three had drifted to the same stale set: qwen3.6,
-// gemma4 and deepseek-v4-flash. The cluster serves seven chat models, so a
-// member who ran `nan` got a tool configured for three of them and no way to
-// discover the rest. The windows were worse than stale: Pi was configured with
-// 128000 tokens on models served at 1,048,576, so it compacted the
-// conversation at an eighth of the real window.
-//
-// The numbers here are the ones nan.builders publishes on the setup guides
-// (/docs/opencode, /docs/pi), measured against the proxy on 2026-09-11. When
-// the platform moves one, this is the file to change.
+// Everything this CLI writes about a model - its name, window, answer budget,
+// inputs, reasoning - comes from the platform's description of it. Nothing
+// here is a figure: this file used to hold a hand-written table of them, and
+// a table written by hand drifts from what is served. A figure the platform
+// does not report is zero, which every writer reads as "unknown" and leaves
+// out of the config rather than guess.
 package models
 
-// Kind is what the model is for. Everything except Chat is here so the Models tab can
-// say what an id is; only Chat models go into the tool configs, because a
-// coding agent has nothing to do with a reranker.
+import "strings"
+
+// Kind is what the model is for, from the mode the platform reports. Only
+// Chat models go into the tool configs: a coding agent has nothing to do with
+// a reranker.
 type Kind string
 
 const (
@@ -31,23 +23,53 @@ const (
 	TTS       Kind = "text to speech"
 	STT       Kind = "speech to text"
 	Image     Kind = "image"
+	Video     Kind = "video"
+	// Unknown is a model the platform reported no mode for.
+	Unknown Kind = "unknown"
 )
+
+// Kinds lists every Kind this CLI names.
+var Kinds = []Kind{Chat, Embedding, Rerank, TTS, STT, Image, Video, Unknown}
+
+// KindOf is the Kind a reported mode names. A mode this version does not
+// know is shown as the platform spells it, in words.
+func KindOf(mode string) Kind {
+	switch mode {
+	case "":
+		return Unknown
+	case "chat":
+		return Chat
+	case "embedding":
+		return Embedding
+	case "rerank":
+		return Rerank
+	case "audio_speech":
+		return TTS
+	case "audio_transcription":
+		return STT
+	case "image_generation":
+		return Image
+	case "video_generation":
+		return Video
+	}
+	return Kind(strings.ReplaceAll(mode, "_", " "))
+}
 
 type Model struct {
 	ID   string
 	Kind Kind
-	// As the setup guides name it, so a picker in one tool reads like the
-	// picker in the next.
+	// The platform's display name, or the id when it reports none.
 	Name string
-	// The window the proxy serves, in tokens.
+	// The context window, prompt and answer together, in tokens. 0 is unknown.
 	Context int
-	// The answer budget a client should plan a turn against. Not a server cap:
-	// vLLM bounds a completion by the window minus the prompt.
+	// The answer budget a client should plan one turn against. 0 is unknown.
 	Output int
-	// Input modalities. Output is text on every model here.
+	// Input modalities: always text, then image and audio when reported.
 	Inputs []string
-	// Whether it reasons before answering.
-	Reasoning bool
+	// Whether it reasons before answering. nil is unknown.
+	Reasoning *bool
+	// Whether it calls tools. nil is unknown.
+	ToolCall *bool
 }
 
 const (
@@ -55,102 +77,6 @@ const (
 	InputImage = "image"
 	InputAudio = "audio"
 )
-
-var All = []Model{
-	{
-		ID:        "deepseek-v4-flash",
-		Kind:      Chat,
-		Name:      "DeepSeek V4 Flash",
-		Context:   1_048_575,
-		Output:    32_768,
-		Inputs:    []string{InputText, InputImage},
-		Reasoning: true,
-	},
-	{
-		ID:        "glm5.3-flash",
-		Kind:      Chat,
-		Name:      "GLM 5.3 Flash",
-		Context:   1_048_576,
-		Output:    32_768,
-		Inputs:    []string{InputText, InputImage},
-		Reasoning: true,
-	},
-	{
-		ID:   "qwen3.8-flash",
-		Kind: Chat,
-		Name: "Qwen 3.8 Flash",
-		// Served at 1,048,576 since 2026-09-29 (nan.builders/docs/models). It
-		// said 262,144 here, the model's native window, so every tool compacted
-		// it at a quarter of what the API takes.
-		Context:   1_048_576,
-		Output:    32_768,
-		Inputs:    []string{InputText, InputImage},
-		Reasoning: true,
-	},
-	{
-		ID:        "mimo-v2.6-flash",
-		Kind:      Chat,
-		Name:      "Xiaomi MiMo V2.6 Flash",
-		Context:   1_048_576,
-		Output:    32_768,
-		Inputs:    []string{InputText, InputImage, InputAudio},
-		Reasoning: true,
-	},
-	{
-		ID:        "gemma4",
-		Kind:      Chat,
-		Name:      "Gemma 4",
-		Context:   262_144,
-		Output:    65_536,
-		Inputs:    []string{InputText, InputImage},
-		Reasoning: true,
-	},
-	{
-		ID:        "qwen3.6",
-		Kind:      Chat,
-		Name:      "Qwen 3.6",
-		Context:   262_144,
-		Output:    65_536,
-		Inputs:    []string{InputText, InputImage},
-		Reasoning: true,
-	},
-	{
-		ID:        "glm5.3",
-		Kind:      Chat,
-		Name:      "GLM 5.3",
-		Context:   1_048_576,
-		Output:    32_768,
-		Inputs:    []string{InputText},
-		Reasoning: true,
-	},
-
-	// Not chat, and not in any tool config: they are here so the Models tab can
-	// say what an id is for. A window is meaningless on most of them.
-	{ID: "qwen3-embedding", Kind: Embedding, Name: "Qwen 3 Embedding", Inputs: []string{InputText}},
-	{ID: "rerank", Kind: Rerank, Name: "Qwen 3 Reranker", Inputs: []string{InputText}},
-	{ID: "kokoro", Kind: TTS, Name: "Kokoro", Inputs: []string{InputText}},
-	{ID: "whisper", Kind: STT, Name: "Whisper large-v3", Inputs: []string{InputAudio}},
-	{ID: "flux-2-klein", Kind: Image, Name: "FLUX.2 Klein", Inputs: []string{InputText, InputImage}},
-}
-
-// ChatModels is what a coding tool gets configured with. The rest of the
-// catalogue has no business in an agent's model picker.
-func ChatModels() []Model {
-	out := make([]Model, 0, len(All))
-	for _, m := range All {
-		if m.Kind == Chat {
-			out = append(out, m)
-		}
-	}
-	return out
-}
-
-// StaleContexts are windows this CLI once wrote for a model and has since
-// corrected. opencode keeps a `limit` that is already there, since it may be
-// the member's own, but one that matches a figure we wrote is ours to fix.
-var StaleContexts = map[string][]int{
-	"qwen3.8-flash": {262_144},
-}
 
 // Default is what a tool is left pointing at when it has no preference of its
 // own: the model the quickstart on nan.builders starts everyone with.
@@ -168,11 +94,5 @@ func (m Model) Accepts(input string) bool {
 	return false
 }
 
-func Get(id string) (Model, bool) {
-	for _, m := range All {
-		if m.ID == id {
-			return m, true
-		}
-	}
-	return Model{}, false
-}
+// Reasons is true only when the platform said the model reasons.
+func (m Model) Reasons() bool { return m.Reasoning != nil && *m.Reasoning }

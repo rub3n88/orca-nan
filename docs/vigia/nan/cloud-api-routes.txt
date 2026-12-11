@@ -98,6 +98,10 @@
 /api/onboarding/checkout
 /api/onboarding/complete
 /api/onboarding/status
+/api/profile
+/api/profile/publish
+/api/profile/ranking
+/api/profile/unpublish
 /api/projects
 /api/projects/
 /api/projects/mine
