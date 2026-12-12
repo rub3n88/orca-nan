@@ -269,7 +269,7 @@ GLM 5.4 (full): the newest open-weights GLM, the successor of glm5.3, for coding
 
 ### gpt-6.1-terra - external · larger model
 
-GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 50 credits per 1M input tokens, 2.5 per 1M cached input, 250 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 100 / 5 / 500.
+GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 50 credits per 1M input tokens, 2.5 per 1M cached input, 250 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 100 / 5 / 500.
 
 **text generation, chat & vision · reasoning**
 
@@ -278,7 +278,7 @@ GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. S
 - Input modalities: text · image
 - Output modalities: text
 - Billing: credits · larger model
-- Data retention: external provider · no ZDR
+- Data retention: external provider · ZDR
 
 **capabilities**
 
@@ -292,7 +292,7 @@ GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. S
 
 ### gpt-6.1-sol - external · larger model
 
-GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cached input, 500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 200 / 10 / 750.
+GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cached input, 500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 200 / 10 / 750.
 
 **text generation, chat & vision · reasoning**
 
@@ -301,7 +301,7 @@ GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by a
 - Input modalities: text · image
 - Output modalities: text
 - Billing: credits · larger model
-- Data retention: external provider · no ZDR
+- Data retention: external provider · ZDR
 
 **capabilities**
 
@@ -315,7 +315,7 @@ GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by a
 
 ### gpt-6-astra - external · larger model
 
-GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It draws the most credits per token of any model on NaN. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits: 500 credits per 1M input tokens, 50 per 1M cached input, 2,500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 1,000 / 100 / 3,750.
+GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It draws the most credits per token of any model on NaN. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits: 500 credits per 1M input tokens, 50 per 1M cached input, 2,500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 1,000 / 100 / 3,750.
 
 **text generation, chat & vision · reasoning**
 
@@ -324,7 +324,7 @@ GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It d
 - Input modalities: text · image
 - Output modalities: text
 - Billing: credits · larger model
-- Data retention: external provider · no ZDR
+- Data retention: external provider · ZDR
 
 **capabilities**
 
@@ -338,7 +338,7 @@ GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It d
 
 ### claude-haiku-5-5 - external
 
-Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, at flash-model credits: 5 credits per 1M input tokens, 0.5 per 1M cache reads, 25 per 1M output, 6.25 per 1M written to the 5-minute cache (10 for the 1-hour cache). A prompt over 100,000 tokens (cached and cache-write tokens included) bills the whole request at 5x those rates: 25 / 2.5 / 125, cache writes 31.25 (50 for 1 hour).
+Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, at flash-model credits: 5 credits per 1M input tokens, 0.5 per 1M cache reads, 25 per 1M output, 6.25 per 1M written to the 5-minute cache (10 for the 1-hour cache). A prompt over 100,000 tokens (cached and cache-write tokens included) bills the whole request at 5x those rates: 25 / 2.5 / 125, cache writes 31.25 (50 for 1 hour).
 
 **text generation, chat & vision · reasoning**
 
@@ -347,11 +347,11 @@ Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider:
 - Input modalities: text · image
 - Output modalities: text
 - Billing: credits
-- Data retention: external provider · no ZDR
+- Data retention: external provider · ZDR
 
 **capabilities**
 
-- On `/v1/chat/completions` only: `/v1/responses` refuses these models · [details](#closed-models-gpt-and-claude)
+- On `/v1/chat/completions` and on `/v1/messages` (Anthropic Messages API, for Claude Code and the Anthropic SDKs); `/v1/responses` refuses these models · [details](#anthropic-messages-api-v1messages)
 - Prompt caching with `cache_control` content blocks (5-minute default, or `ttl` `1h`)
 - Tool calling with your own (client-side) tools. Server tools (`web_fetch`, `code_execution`, MCP and the like) answer 400
 - Reasoning control (`reasoning_effort`: `none` turns it off · `low`, `medium`, `high`, `max`; `minimal` is applied as `low`, `xhigh` as `max`) · [details](#controlling-reasoning)
@@ -363,7 +363,7 @@ Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider:
 
 ### claude-sonnet-5-5 - external · larger model
 
-Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cache reads, 500 per 1M output, 125 per 1M written to the 5-minute cache (200 for the 1-hour cache). No long-prompt rate.
+Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cache reads, 500 per 1M output, 125 per 1M written to the 5-minute cache (200 for the 1-hour cache). No long-prompt rate.
 
 **text generation, chat & vision · reasoning**
 
@@ -372,11 +372,11 @@ Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an 
 - Input modalities: text · image
 - Output modalities: text
 - Billing: credits · larger model
-- Data retention: external provider · no ZDR
+- Data retention: external provider · ZDR
 
 **capabilities**
 
-- On `/v1/chat/completions` only: `/v1/responses` refuses these models · [details](#closed-models-gpt-and-claude)
+- On `/v1/chat/completions` and on `/v1/messages` (Anthropic Messages API, for Claude Code and the Anthropic SDKs); `/v1/responses` refuses these models · [details](#anthropic-messages-api-v1messages)
 - Prompt caching with `cache_control` content blocks (5-minute default, or `ttl` `1h`)
 - Tool calling with your own (client-side) tools. Server tools (`web_fetch`, `code_execution`, MCP and the like) answer 400
 - Reasoning control (`reasoning_effort`: `none` turns it off · `low`, `medium`, `high`, `max`; `minimal` is applied as `low`, `xhigh` as `max`) · [details](#controlling-reasoning)
@@ -388,7 +388,7 @@ Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an 
 
 ### claude-opus-5-5 - external · larger model
 
-Claude Opus 5.5: Anthropic's most capable Claude model. Served by an external provider: unlike the other models it is not covered by our zero-logs rule and there is no zero-data-retention guarantee, so do not send it anything you would not share with a third party. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 200 credits per 1M input tokens, 10 per 1M cache reads, 1,000 per 1M output, 250 per 1M written to the 5-minute cache (400 for the 1-hour cache). No long-prompt rate.
+Claude Opus 5.5: Anthropic's most capable Claude model. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 200 credits per 1M input tokens, 10 per 1M cache reads, 1,000 per 1M output, 250 per 1M written to the 5-minute cache (400 for the 1-hour cache). No long-prompt rate.
 
 **text generation, chat & vision · reasoning**
 
@@ -397,11 +397,11 @@ Claude Opus 5.5: Anthropic's most capable Claude model. Served by an external pr
 - Input modalities: text · image
 - Output modalities: text
 - Billing: credits · larger model
-- Data retention: external provider · no ZDR
+- Data retention: external provider · ZDR
 
 **capabilities**
 
-- On `/v1/chat/completions` only: `/v1/responses` refuses these models · [details](#closed-models-gpt-and-claude)
+- On `/v1/chat/completions` and on `/v1/messages` (Anthropic Messages API, for Claude Code and the Anthropic SDKs); `/v1/responses` refuses these models · [details](#anthropic-messages-api-v1messages)
 - Prompt caching with `cache_control` content blocks (5-minute default, or `ttl` `1h`)
 - Tool calling with your own (client-side) tools. Server tools (`web_fetch`, `code_execution`, MCP and the like) answer 400
 - Reasoning control (`reasoning_effort`: `none` turns it off · `low`, `medium`, `high`, `max`; `minimal` is applied as `low`, `xhigh` as `max`) · [details](#controlling-reasoning)
@@ -597,14 +597,12 @@ Qwen image model for text-to-image with strong prompt adherence and clean text r
 `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra`, `claude-haiku-5-5`,
 `claude-sonnet-5-5` and `claude-opus-5-5` are closed models. They are called
 like every other model, with the same key and the same base URL, and are paid
-from your credits. Four things set them apart.
+from your credits. Four things to know about them.
 
-**No zero data retention.** Every other model on NaN runs under our zero-logs
-rule, with zero data retention, `glm5.4` included. These six are served by an external provider without that
-guarantee: our zero-logs rule does not cover them, and there is no
-zero-data-retention guarantee. Do not send them code, data or secrets you would
-not share with a third party. If that matters for a task, use a model that
-runs under zero logs, such as `glm5.4` or `deepseek-v4-flash`.
+**They run on an external provider, with zero data retention.** Like `glm5.4`,
+these six are served by an external provider rather than on the cluster, under
+an agreement with zero data retention: your prompts and responses are not
+kept.
 
 **Endpoints and tools.** Only tools you define and run yourself are accepted:
 function tools and custom tools, on the GPT models and on the Claude models. Tools hosted by the provider (code interpreter,
@@ -612,11 +610,63 @@ file search, MCP, computer use, image generation and the like on GPT;
 `web_fetch`, `code_execution`, MCP and the like on Claude) are
 refused with a `400`.
 
-| Model                                                        | `/v1/chat/completions`                                                                                                                                                                    | `/v1/responses`                    |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `gpt-6.1-terra`                                              | Yes. Without `reasoning_effort` it reasons by default, so send `"none"` to use tools on `/v1/chat/completions`; otherwise use `/v1/responses` (tools with reasoning on answer `400` here) | Yes, tools with reasoning included |
-| `gpt-6.1-sol` · `gpt-6-astra`                                | Yes, without function tools (with them, a `400`)                                                                                                                                          | Yes, use it for tools              |
-| `claude-haiku-5-5` · `claude-sonnet-5-5` · `claude-opus-5-5` | Yes, tools included                                                                                                                                                                       | No, refused                        |
+| Model                                                        | `/v1/chat/completions`                                                                                                                                                                    | `/v1/responses`                    | `/v1/messages` |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------- |
+| `gpt-6.1-terra`                                              | Yes. Without `reasoning_effort` it reasons by default, so send `"none"` to use tools on `/v1/chat/completions`; otherwise use `/v1/responses` (tools with reasoning on answer `400` here) | Yes, tools with reasoning included | No (`400`)     |
+| `gpt-6.1-sol` · `gpt-6-astra`                                | Yes, without function tools (with them, a `400`)                                                                                                                                          | Yes, use it for tools              | No (`400`)     |
+| `claude-haiku-5-5` · `claude-sonnet-5-5` · `claude-opus-5-5` | Yes, tools included                                                                                                                                                                       | No, refused                        | Yes, see below |
+
+### Anthropic Messages API (`/v1/messages`).
+
+The three Claude models also answer on `POST https://api.nan.builders/v1/messages`,
+in Anthropic's own format, so the Anthropic SDKs and
+[Claude Code](/docs/claude-code) can point at NaN directly. Same key, same
+credits, same rates as on `/v1/chat/completions`.
+
+- **Auth.** Your NaN key as `x-api-key`, or as `Authorization: Bearer`. Send
+  the `anthropic-version` header (`2023-06-01`), as the SDKs do.
+- **What works.** Plain and streamed requests, prompt caching with
+  `cache_control` (5-minute default, or `"ttl": "1h"`; 1-hour writes are billed
+  at the 1-hour rate, 2x the base input), extended thinking, and client-side
+  tools: your own custom tools and Anthropic's client tools (`bash`,
+  `text_editor`, `memory`).
+- **Claude only.** Any other model on `/v1/messages` answers `400`: call it on
+  `/v1/chat/completions` or `/v1/responses`.
+- **Not available.** `/v1/messages/count_tokens` and message batches. Server
+  tools that run on the provider (web fetch, code execution, MCP connectors,
+  tool search) answer `400`. Server-side compaction edits in
+  `context_management` are dropped; only the `clear_tool_uses_20250919` and
+  `clear_thinking_20251015` context edits are kept.
+- **`metadata.user_id`** is forwarded to the provider: never put personal data
+  in it (an email, a name). Use an opaque id, or leave it out.
+
+```bash
+curl https://api.nan.builders/v1/messages \
+  -H "x-api-key: $NAN_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 1024,
+    "messages": [{"role": "user", "content": "Say hello."}]
+  }'
+```
+
+With the Anthropic SDK the base URL has no `/v1`; the SDK adds it:
+
+```python
+# pip install anthropic
+import os
+from anthropic import Anthropic
+
+client = Anthropic(api_key=os.environ["NAN_API_KEY"], base_url="https://api.nan.builders")
+msg = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Say hello."}],
+)
+print(msg.content[0].text)
+```
 
 **Long prompts cost more on four of them.** On the GPT models, a prompt over
 272,000 tokens bills the whole request, output included, at the long-prompt
@@ -871,7 +921,7 @@ chat = client.chat.completions.create(
 
 A request without `stream: true` returns nothing until the whole answer is ready, and it has to be ready within **120 seconds**. Past that, the connection is closed with a `524` (or an error a few seconds earlier), whatever the model. At `deepseek-v4-flash` speeds that is roughly 10,000 to 15,000 output tokens; slower models, and reasoning models that think before they answer, fit less.
 
-If you ask for long outputs (a large `max_tokens`, long code files, agents that write whole documents), use `stream: true`. A stream has no total time limit while it keeps producing: tokens reach you as they are generated, however long the answer runs. The one exception is a turn that produces only reasoning for a long time, see the [reasoning-only stream limit](#reasoning-only-stream-limit) below. Every chat model supports streaming on both endpoints (`/v1/chat/completions` and `/v1/responses`), except the Claude models, which are served on `/v1/chat/completions` only.
+If you ask for long outputs (a large `max_tokens`, long code files, agents that write whole documents), use `stream: true`. A stream has no total time limit while it keeps producing: tokens reach you as they are generated, however long the answer runs. The one exception is a turn that produces only reasoning for a long time, see the [reasoning-only stream limit](#reasoning-only-stream-limit) below. Every chat model supports streaming on both endpoints (`/v1/chat/completions` and `/v1/responses`), except the Claude models, which are served on `/v1/chat/completions` and on `/v1/messages` (streamed too), not on `/v1/responses`.
 
 A stream carries no token counts unless you ask for them: add `stream_options: {"include_usage": true}` to a `/v1/chat/completions` request and the last chunk before `[DONE]` carries `usage` for the whole turn (prompt, completion and reasoning tokens). Without it the frames carry the answer only, and a client that needs to budget its credits has to count tokens itself. `/v1/responses` reports usage in its terminal event, no flag needed.
 

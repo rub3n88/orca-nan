@@ -113,7 +113,7 @@ curl https://api.nan.builders/v1/models \
 
 Cursor, Codex, VS Code, Cline, OpenCode, Zed and company are configured with those same two values. Each one asks for them somewhere different, and that is what [Set up your agent](/docs/agent-setup) collects, with one page per tool.
 
-[Claude Code](/docs/claude-code) is the one exception, and it is not a matter of where the fields go: it speaks Anthropic's protocol, so it does not point at NaN directly. Its page has the two ways around that.
+[Claude Code](/docs/claude-code) is the one exception, and it is not a matter of where the fields go: it speaks Anthropic's protocol, which NaN serves only for its Claude models. Its page has the direct setup for those and two ways to use the rest.
 
 If you use OpenCode, Codex, Pi or droid, the [NaN CLI](/docs/nan-cli) configures them for you without editing anything.
 
