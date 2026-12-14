@@ -105,6 +105,24 @@ curl https://api.nan.builders/v1/models \
 
 If an id shows up there, it works. If it does not, you do not have it available, whatever you read somewhere else.
 
+Each entry also says what the model supports, measured through this API, so a client can configure itself without guessing:
+
+- `display_name`: the model's name, for pickers.
+- `context_window`: the context window in tokens, prompt and answer together.
+- `supports_vision`: accepts images.
+- `supports_reasoning`, `reasoning_effort_levels`, `supports_none_reasoning_effort`: whether it reasons, the `reasoning_effort` values it accepts, and whether `none` really turns reasoning off.
+- `supports_response_schema`, `supports_json_object`: `json_schema` and `json_object` output that is actually enforced.
+- `function_calling_endpoints`: the paths where it accepts function tools.
+- `supports_function_calling`, `supports_parallel_function_calling`, `supports_tool_choice`: tools, several calls per turn and a forced tool, on `/v1/chat/completions` only.
+
+For an agent with tools, pick the endpoint from `function_calling_endpoints`, not from `supports_function_calling`:
+
+- **GPT** (`gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`): `/v1/responses` only. On `/v1/chat/completions` they answer `400` (`gpt-6.1-terra` accepts tools there only with `reasoning_effort: "none"`).
+- **Claude**: `/v1/chat/completions` and `/v1/messages`. They are not available on `/v1/responses`.
+- **The rest**: `/v1/chat/completions` and `/v1/responses`.
+
+A field that is missing means unknown: leave it out of your client config rather than guess. The full field list is in the [API reference](/docs/api#tag/models).
+
 ## Next steps
 
 - [Set up your agent](/docs/agent-setup): where to put the id in Cursor, Claude Code, Codex, Cline, OpenCode or Zed.

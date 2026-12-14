@@ -57,7 +57,6 @@
 /api/billing/downgrade-community
 /api/billing/downgrade-premium
 /api/billing/downgrade-to-gentle
-/api/billing/invoices
 /api/billing/invoices/
 /api/billing/invoices/all
 /api/billing/migrate-currency
