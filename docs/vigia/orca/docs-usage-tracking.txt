@@ -7,6 +7,7 @@ Current usage against the active account's plan.
 Time to reset for 5-hour, daily, weekly, and Claude Fable weekly windows (where applicable).
 A warning chip when you cross 80% of a limit.
 Provider credit balances when the provider reports one — Claude usage credits, OpenCode Zen balance, and Codex credits — alongside the usage limits. A provider that returns no balance reads as unavailable rather than zero.
+Today's estimated spend for supported API-key logins, when usage tracking is enabled in Settings → Stats & Usage. Claude and Codex logins on WSL are excluded. If today's usage has no known price, the chip can show tokens instead.
 How it works
 The source depends on the provider. For most providers, Orca fetches your usage over the network using the login that agent already has, or a key or session cookie you add in Orca Settings. Where a provider exposes local state — such as Muse Code's local session logs — Orca reads that locally; Muse usage is local token accounting and does not include a price estimate.
 OpenCode Go: usage comes from its console API and needs your full opencode.ai Cookie header, including __Host-console_session, under Settings → Accounts. An auth cookie alone can find workspaces but cannot fetch Go usage.

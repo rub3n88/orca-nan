@@ -130,7 +130,6 @@
 /api/usage/token-packs/recharges/
 /api/video-gen
 /api/video-gen/
-/api/video-gen/refs
 /api/videos
 /api/videos/
 /api/videos/tags

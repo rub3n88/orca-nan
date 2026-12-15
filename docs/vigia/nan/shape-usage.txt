@@ -41,6 +41,6 @@
 .totals.by_model[].total_tokens int
 .totals.cached_tokens int
 .totals.completion_tokens int
-.totals.credits int
+.totals.credits float
 .totals.prompt_tokens int
 .totals.total_tokens int
