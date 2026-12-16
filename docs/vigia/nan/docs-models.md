@@ -4,6 +4,8 @@ Community models. All are accessed via the same OpenAI-compatible API
 with the same `base URL`. The chat models are paid from one pool of credits:
 see [Choose your model](/docs/choose-a-model#what-the-billing-column-means).
 
+To run your own Hugging Face model with a separate GPU balance, see [Dedicated GPU](/docs/dedicated-gpu).
+
 ### glm5.3 - 753B MoE
 
 \~753B parameter MoE model, focused on coding and long-horizon agentic tasks. 1M token context. Text only: text in, text out, with no image, audio, video or file input; a request carrying one answers 400, earlier turns of the conversation included, so start a new session or switch to a model that takes images. Tool calling and reasoning (emits a reasoning trace). Paid from your credits, and one of the larger models: it costs more per token than the flash models, so it uses credits faster.

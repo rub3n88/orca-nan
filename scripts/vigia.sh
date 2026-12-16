@@ -24,6 +24,8 @@ t=sys.stdin.read()
 m=re.search(r"<main.*?</main>",t,flags=re.S); t=m.group(0) if m else t
 t=re.sub(r"<script.*?</script>|<style.*?</style>","",t,flags=re.S)
 t=re.sub(r"</(p|h[1-6]|li|pre|tr|div)>","\n",t); t=re.sub(r"<[^>]+>","",t); t=html.unescape(t)
+# orca.dev (2026-12-16) pega «Copy Anchor Link» al final de cada encabezado: se quita para comparar.
+t=re.sub(r"Copy Anchor Link$","",t,flags=re.M)
 print(re.sub(r"\n\s*\n+","\n",t).strip())'; }
 
 # ---------------------------------------------------------------- Orca
