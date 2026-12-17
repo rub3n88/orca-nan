@@ -73,11 +73,15 @@
 /api/github/installations
 /api/github/installations/
 /api/gpu
+/api/gpu/cli
 /api/gpu/credits
 /api/gpu/credits/auto-recharge
 /api/gpu/credits/checkout
 /api/gpu/deployments
 /api/gpu/deployments/
+/api/gpu/hugging-face
+/api/gpu/jobs
+/api/gpu/keys
 /api/gpu/metrics
 /api/gpu/model-info
 /api/gpu/quotes

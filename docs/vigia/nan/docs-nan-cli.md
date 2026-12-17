@@ -1,8 +1,6 @@
 # NaN CLI.
 
-NaN has an official terminal tool, [`helmcode/nan-cli`](https://github.com/helmcode/nan-cli). It does two things: it shows you your real usage, and it **configures your coding tools for you**, without you having to edit configuration files by hand.
-
-It is a shortcut, not a requirement. Everything it does can be done by hand by following your tool's page in this same section.
+NaN’s official terminal tool, [`helmcode/nan-cli`](https://github.com/helmcode/nan-cli), shows your usage and configures coding tools. You can also manage dedicated GPUs, run agents and control automations.
 
 ## What it configures on its own
 
@@ -141,6 +139,21 @@ source ~/.zshrc
 
 On Linux with bash, the same command but against `~/.bashrc`.
 
+## Dedicated GPU
+
+From v0.2.3, `nan gpu` uses your `nan auth login` session even when `NAN_TOKEN` is set. Run `nan gpu status` and approve only the code in your own terminal under **Dedicated GPU → API Keys → CLI access**. That session can spend your GPU balance.
+
+```bash
+nan gpu check owner/model
+nan gpu quote owner/model --minutes 15 --json
+nan gpu jobs ls
+nan gpu keys ls
+```
+
+Replace `owner/model` with the Hugging Face ID. For an adapter, add `--lora owner/adapter` to both `check` and `quote`. Quotes are free. Review the total before running `nan gpu launch QUOTE_ID --max-eur 1.25` with your own limit in euros. Check `nan gpu status` and stop the endpoint with `nan gpu stop DEPLOYMENT_ID`.
+
+To create a key, run `nan gpu keys create workstation --out PRIVATE_FILE` with a new private path outside your repository. Revoke it with `nan gpu keys revoke KEY_ID`. Follow the [Dedicated GPU guide](/docs/dedicated-gpu) to run jobs, resume after interruptions and download results.
+
 ## Runs
 
 From v0.1.25 the CLI also starts agents on tasks inside your [workspaces](/docs/workspaces), and follows them from your terminal:
@@ -212,7 +225,7 @@ That is perfectly reasonable. Go straight to your tool's page and copy the confi
 - [Zed](/docs/zed)
 - [Other tools](/docs/other-tools)
 
-The result is the same. The only thing you miss out on are the usage and cost tabs.
+You can configure coding tools manually. Launching managed GPU jobs requires the CLI.
 
 **Known issues**
 
