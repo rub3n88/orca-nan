@@ -115,7 +115,7 @@ Cursor, Codex, VS Code, Cline, OpenCode, Zed and company are configured with tho
 
 [Claude Code](/docs/claude-code) is the one exception, and it is not a matter of where the fields go: it speaks Anthropic's protocol, which NaN serves only for its Claude models. Its page has the direct setup for those and two ways to use the rest.
 
-If you use OpenCode, Codex, Pi or droid, the [NaN CLI](/docs/nan-cli) configures them for you without editing anything.
+If you use OpenCode, Codex, Pi or droid, the [NaN CLI](/docs/cli) configures them for you without editing anything.
 
 ## If something fails
 

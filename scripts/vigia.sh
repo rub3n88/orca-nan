@@ -60,7 +60,7 @@ import json,sys
 d=json.load(open(sys.argv[1]))
 for e in sorted(d.get("entries",[]), key=lambda e: e.get("slug","")): print(e.get("slug"), e.get("contentHash"))' "$TMP/manifest.json" > "$TMP/nan-docs-manifest.txt" \
   || echo "  (no pude bajar manifest.json)"
-for slug in models choose-a-model nan-cli getting-started; do fetch "$NAN_DOCS/$slug.md" "$TMP/nan-docs-$slug.md"; done
+for slug in models choose-a-model cli getting-started; do fetch "$NAN_DOCS/$slug.md" "$TMP/nan-docs-$slug.md"; done
 say "NaN: fuente de la doc (helmcode/nan: models.mdx, openapi.json)"
 NAN_RAW=https://raw.githubusercontent.com/helmcode/nan/main
 fetch "$NAN_RAW/src/content/docs/models.mdx" "$TMP/nan-docs-models.mdx"
