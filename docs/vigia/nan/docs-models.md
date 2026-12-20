@@ -31,7 +31,7 @@ To run your own Hugging Face model with a separate GPU balance, see [Dedicated G
 
 ### deepseek-v4-flash - 305B MoE
 
-305B parameter MoE model. Since 2026-12-14 it serves DeepSeek V4.1 Flash 1214, the release with much stronger agentic coding and parallel tool calls; same model id. It takes images as input. 1M token context. Tool calling and reasoning. Paid from your credits. Structured output: response\_format json\_object is supported (on api.nan.builders, on deepseek-v4-flash, the prompt must contain the word JSON, otherwise it is rejected with a 400 (the GLM models accept json\_object without it)). json\_schema is accepted on /chat/completions requests without tools, streamed or not: the answer is checked against your schema and, when it does not match, usually re-served by a provider that enforces it; an answer that could not be checked, or a miss the re-serve could not replace in time, is returned as is (validate it if your code depends on it). Every other json\_schema request is rejected with a 400 before the model is called, on BOTH api.nan.builders and api.helmcode.com: with tools, on /responses, with a schema over 16 KB, not a valid JSON Schema, or one the gateway will not validate (a $ref outside the schema, $dynamicRef or $anchor, a nested $id, or too large once its $refs are inlined). (`api.nan.builders` reduces `n` to 1 and answers a single response; `api.helmcode.com` rejects `n` above 1 with a 400.) Streamed requests are served too, on both hosts: the stream is buffered, the complete answer is checked against your schema and then re-emitted as SSE. We refuse instead of deriving to another provider: a request the gateway cannot honour is a client bug, and a paid fallback would hide it from you. json\_object guarantees syntactically valid JSON only, not its shape: describe the schema in the prompt. For schema-constrained output in those other requests, use qwen3.6 or gemma4, where json\_schema with strict constrains fields, types and required keys; or, on this model, force one function tool whose parameters is your schema (see Examples). Your output budget is used exactly as sent (above 393216, its maximum, it is lowered to 393216), with reasoning on or off (max\_tokens and max\_completion\_tokens on /chat/completions, max\_output\_tokens on /responses). Reasoning tokens count inside that budget: with reasoning on, a small budget can be spent entirely on reasoning. On /chat/completions the answer then comes back with an empty content and finish\_reason "length" (the reasoning is in reasoning\_content, and usage.completion\_tokens\_details.reasoning\_tokens equals completion\_tokens; non-streamed calls also carry the response header x-nan-truncated-in-reasoning: true); on /responses the status is incomplete, with only a reasoning output item. Dense prompts can reason past 16k tokens. The reliable fix is reasoning off (reasoning\_effort "none" on /chat/completions, reasoning.effort "none" on /responses); a lower effort is a hint on this model, not a cap. Or give a generous budget and stream the answer.
+305B parameter MoE model. Since 2026-12-14 it serves DeepSeek V4.1 Flash 1214, the release with much stronger agentic coding and parallel tool calls; same model id. It takes images as input. 1M token context. Tool calling and reasoning. Paid from your credits. Structured output: response_format json_object is supported (on api.nan.builders, on deepseek-v4-flash, the prompt must contain the word JSON, otherwise it is rejected with a 400 (the GLM models accept json_object without it)). json_schema is accepted on /chat/completions requests without tools, streamed or not: the answer is checked against your schema and, when it does not match, usually re-served by a provider that enforces it; an answer that could not be checked, or a miss the re-serve could not replace in time, is returned as is (validate it if your code depends on it). Every other json_schema request is rejected with a 400 before the model is called, on BOTH api.nan.builders and api.helmcode.com: with tools, on /responses, with a schema over 16 KB, not a valid JSON Schema, or one the gateway will not validate (a $ref outside the schema, $dynamicRef or $anchor, a nested $id, or too large once its $refs are inlined). (`api.nan.builders` reduces `n` to 1 and answers a single response; `api.helmcode.com` rejects `n` above 1 with a 400.) Streamed requests are served too, on both hosts: the stream is buffered, the complete answer is checked against your schema and then re-emitted as SSE. We refuse instead of deriving to another provider: a request the gateway cannot honour is a client bug, and a paid fallback would hide it from you. json_object guarantees syntactically valid JSON only, not its shape: describe the schema in the prompt. For schema-constrained output in those other requests, use qwen3.6 or gemma4, where json_schema with strict constrains fields, types and required keys; or, on this model, force one function tool whose parameters is your schema (see Examples). Your output budget is used exactly as sent (above 393216, its maximum, it is lowered to 393216), with reasoning on or off (max_tokens and max_completion_tokens on /chat/completions, max_output_tokens on /responses). Reasoning tokens count inside that budget: with reasoning on, a small budget can be spent entirely on reasoning. On /chat/completions the answer then comes back with an empty content and finish_reason "length" (the reasoning is in reasoning_content, and usage.completion_tokens_details.reasoning_tokens equals completion_tokens; non-streamed calls also carry the response header x-nan-truncated-in-reasoning: true); on /responses the status is incomplete, with only a reasoning output item. Dense prompts can reason past 16k tokens. The reliable fix is reasoning off (reasoning_effort "none" on /chat/completions, reasoning.effort "none" on /responses); a lower effort is a hint on this model, not a cap. Or give a generous budget and stream the answer.
 
 **text generation, chat & vision**
 
@@ -444,8 +444,8 @@ Qwen4 35B A3B: the Qwen 4 small MoE, 35B parameters with 3B active per token. Vi
 - Type: MoE (26B total · 4B active)
 - Quantization: FP8
 - Context: 262K tokens
-- Sampling: temp=0.6, top\_p=0.95
-- Reasoning: reasoning\_config={}
+- Sampling: temp=0.6, top_p=0.95
+- Reasoning: reasoning_config={}
 
 **capabilities**
 
@@ -465,8 +465,8 @@ The previous generation. 35B parameter MoE, multimodal, with tool calling and re
 - Quantization: FP8
 - Context: 262K tokens
 - Speculative decoding: MTP → \~2x throughput
-- Sampling: temp=0.6, top\_p=0.95
-- Reasoning: reasoning\_config={}
+- Sampling: temp=0.6, top_p=0.95
+- Reasoning: reasoning_config={}
 
 **capabilities**
 
@@ -521,9 +521,9 @@ Vector embedding model. MMTEB score 70.58 — top-tier open models. Supports 100
 
 **available voices**
 
-- af\_heart — English (female)
-- ef\_dora — Spanish (female)
-- em\_alex — Spanish (male)
+- af_heart — English (female)
+- ef_dora — Spanish (female)
+- em_alex — Spanish (male)
 - 67 voice packs total ([see full list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md))
 
 ### whisper - large-v3
