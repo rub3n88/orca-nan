@@ -1,6 +1,6 @@
-# Choose your model.
+# Choose a model.
 
-On NaN, switching models means changing one word. They are all called the same way, through the same endpoint and with the same request format: the only thing that changes is the value of the `model` field.
+Find your task in the table and copy the ID into the `model` field. Check which inputs and tools it supports before you switch.
 
 ```json
 {

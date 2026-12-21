@@ -1,4 +1,6 @@
-# Cluster Models.
+# Model specs and limits.
+
+Check each model's context window, input formats, features and limits.
 
 Community models. All are accessed via the same OpenAI-compatible API
 with the same `base URL`. The chat models are paid from one pool of credits:

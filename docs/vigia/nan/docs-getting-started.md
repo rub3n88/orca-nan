@@ -1,4 +1,6 @@
-# Getting started.
+# Make your first request.
+
+Create an API key in the dashboard and pick the curl, Python or Node.js example. Then you will see how to check the response.
 
 The NaN API is OpenAI-compatible. You only need two things, a **base URL** and an **API key**, and any tool or SDK that accepts those two fields works with NaN without touching anything else.
 
@@ -158,4 +160,4 @@ curl "https://api.nan.builders/v1/usage?start_date=2026-11-10&end_date=2026-11-3
 - [Gentle-AI](/docs/gentle-ai): what we recommend configuring on top, once you are connected.
 - [Examples](/docs/examples): snippets ready to copy in Python, Node.js and curl.
 - [API reference](/docs/api): every endpoint, field and error.
-- Support: `#support` on Discord, technical questions only.
+- Support: if something breaks, tell us what happened in the `#support` channel on Discord (technical questions only).

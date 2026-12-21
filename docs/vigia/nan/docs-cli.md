@@ -1,4 +1,6 @@
-# NaN CLI.
+# NaN from the terminal.
+
+Find the task in the table, copy the command and open its guide if you need the options.
 
 NaN’s official terminal tool, [`helmcode/nan-cli`](https://github.com/helmcode/nan-cli), shows your usage and configures coding tools. You can also manage dedicated GPUs, run agents and control automations.
 
