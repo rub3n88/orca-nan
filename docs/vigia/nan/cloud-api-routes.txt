@@ -85,6 +85,7 @@
 /api/gpu/metrics
 /api/gpu/model-info
 /api/gpu/quotes
+/api/gpu/variants
 /api/images
 /api/images/
 /api/images/generate
