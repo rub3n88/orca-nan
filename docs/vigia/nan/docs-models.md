@@ -250,7 +250,7 @@ Hy4: Tencent's Hunyuan 4 model, for agents and long documents, and the lowest-pr
 
 ### glm5.4 - external · larger model
 
-GLM 5.4 (full): the newest open-weights GLM, the successor of glm5.3, for coding agents and long-horizon tasks. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,048,576 tokens), answers up to 131,072 tokens. It always reasons: reasoning cannot be turned off. Paid from your credits, and one of the larger models: 70 credits per 1M input tokens, 13 per 1M cached input, 220 per 1M output.
+GLM 5.4 (full): the newest open-weights GLM, the successor of glm5.3, for coding agents and long-horizon tasks. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,048,576 tokens), answers up to 131,072 tokens. It always reasons: reasoning cannot be turned off. Paid from your credits, and one of the larger models: 80.5 credits per 1M input tokens, 14.95 per 1M cached input, 253 per 1M output.
 
 **text generation, chat & vision · reasoning**
 
@@ -273,7 +273,7 @@ GLM 5.4 (full): the newest open-weights GLM, the successor of glm5.3, for coding
 
 ### gpt-6.1-terra - external · larger model
 
-GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 50 credits per 1M input tokens, 2.5 per 1M cached input, 250 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 100 / 5 / 500.
+GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 125 credits per 1M input tokens, 6.25 per 1M cached input, 625 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 250 / 12.5 / 1,250.
 
 **text generation, chat & vision · reasoning**
 
@@ -296,7 +296,7 @@ GPT 6.1 Terra: the lightest of OpenAI's GPT 6.1 models, for agents and coding. S
 
 ### gpt-6.1-sol - external · larger model
 
-GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cached input, 500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 200 / 10 / 750.
+GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits, and one of the larger models: 250 credits per 1M input tokens, 12.5 per 1M cached input, 1,250 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 500 / 25 / 1,875.
 
 **text generation, chat & vision · reasoning**
 
@@ -319,7 +319,7 @@ GPT 6.1 Sol: OpenAI's GPT 6.1 for hard reasoning, agents and coding. Served by a
 
 ### gpt-6-astra - external · larger model
 
-GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It draws the most credits per token of any model on NaN. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits: 500 credits per 1M input tokens, 50 per 1M cached input, 2,500 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 1,000 / 100 / 3,750.
+GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It draws the most credits per token of any model on NaN. Served by an external provider, with zero data retention. Vision (image input). 1M token context (1,050,000 tokens), answers up to 128,000 tokens. Reasoning cannot be turned off. Paid from your credits: 1,250 credits per 1M input tokens, 125 per 1M cached input, 6,250 per 1M output. A prompt over 272,000 tokens bills the whole request at the long-prompt rate: 2,500 / 250 / 9,375.
 
 **text generation, chat & vision · reasoning**
 
@@ -342,7 +342,7 @@ GPT 6 Astra: OpenAI's largest GPT 6 model, for the hardest reasoning tasks. It d
 
 ### claude-haiku-5-5 - external
 
-Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, at flash-model credits: 5 credits per 1M input tokens, 0.5 per 1M cache reads, 25 per 1M output, 6.25 per 1M written to the 5-minute cache (10 for the 1-hour cache). A prompt over 100,000 tokens (cached and cache-write tokens included) bills the whole request at 5x those rates: 25 / 2.5 / 125, cache writes 31.25 (50 for 1 hour).
+Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, at the lowest rates of the Claude models: 12.5 credits per 1M input tokens, 1.25 per 1M cache reads, 62.5 per 1M output, 15.625 per 1M written to the 5-minute cache (25 for the 1-hour cache). A prompt over 100,000 tokens (cached and cache-write tokens included) bills the whole request at 5x those rates: 62.5 / 6.25 / 312.5, cache writes 78.125 (125 for 1 hour).
 
 **text generation, chat & vision · reasoning**
 
@@ -367,7 +367,7 @@ Claude Haiku 5.5: Anthropic's fast Claude model. Served by an external provider,
 
 ### claude-sonnet-5-5 - external · larger model
 
-Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 100 credits per 1M input tokens, 5 per 1M cache reads, 500 per 1M output, 125 per 1M written to the 5-minute cache (200 for the 1-hour cache). No long-prompt rate.
+Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 250 credits per 1M input tokens, 12.5 per 1M cache reads, 1,250 per 1M output, 312.5 per 1M written to the 5-minute cache (500 for the 1-hour cache). No long-prompt rate.
 
 **text generation, chat & vision · reasoning**
 
@@ -392,7 +392,7 @@ Claude Sonnet 5.5: Anthropic's Claude model for agents and coding. Served by an 
 
 ### claude-opus-5-5 - external · larger model
 
-Claude Opus 5.5: Anthropic's most capable Claude model. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 200 credits per 1M input tokens, 10 per 1M cache reads, 1,000 per 1M output, 250 per 1M written to the 5-minute cache (400 for the 1-hour cache). No long-prompt rate.
+Claude Opus 5.5: Anthropic's most capable Claude model. Served by an external provider, with zero data retention. Vision (image input). 1M token context, answers up to 128,000 tokens. Paid from your credits, and one of the larger models: 500 credits per 1M input tokens, 25 per 1M cache reads, 2,500 per 1M output, 625 per 1M written to the 5-minute cache (1,000 for the 1-hour cache). No long-prompt rate.
 
 **text generation, chat & vision · reasoning**
 

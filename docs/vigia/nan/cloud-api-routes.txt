@@ -81,6 +81,7 @@
 /api/gpu/deployments/
 /api/gpu/hugging-face
 /api/gpu/jobs
+/api/gpu/jobs/
 /api/gpu/keys
 /api/gpu/metrics
 /api/gpu/model-info

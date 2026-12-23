@@ -47,6 +47,8 @@ Reopen your agent in the same project. Start the message with `/nan-gpu` in Clau
 
 Check the total including startup and release. Give the agent a specific offer and a maximum in euros only when you want to proceed.
 
+With CLI v0.2.22, you can ask your agent to [preview a Hugging Face script](/docs/cli-gpu#prepare-a-script-from-hugging-face) or review a [continuation plan](/docs/cli-gpu#set-a-continuation-budget). Have it wait for your approval before uploading code or enabling automatic purchases.
+
 ## The panel
 
 Run `nan` with no arguments to open a panel with tabs. Move through them with the arrow keys:

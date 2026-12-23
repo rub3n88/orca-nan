@@ -54,7 +54,7 @@ Weighing models by cost? The [community model guide](/model-guide) compares the 
 | `gpt-6.1-terra`     | The lightest GPT 6.1, agents and coding (external provider, ZDR)                                      | 1M      | text · image         | credits · larger model           |
 | `gpt-6.1-sol`       | GPT 6.1 for hard reasoning, agents and coding (external provider, ZDR)                                | 1M      | text · image         | credits · larger model           |
 | `gpt-6-astra`       | The largest GPT 6, the most credits per token (external provider, ZDR)                                | 1M      | text · image         | credits · larger model           |
-| `claude-haiku-5-5`  | The fast Claude, at flash-model credits (external provider, ZDR)                                      | 1M      | text · image         | credits                          |
+| `claude-haiku-5-5`  | The fast Claude, with the lowest rates of the Claude models (external provider, ZDR)                  | 1M      | text · image         | credits                          |
 | `claude-sonnet-5-5` | Claude for agents and coding (external provider, ZDR)                                                 | 1M      | text · image         | credits · larger model           |
 | `claude-opus-5-5`   | The most capable Claude (external provider, ZDR)                                                      | 1M      | text · image         | credits · larger model           |
 | `qwen4-35b-a3b`     | The Qwen 4 small MoE: agents, tools and vision, no credits                                            | 262K    | text · image         | no counter                       |
